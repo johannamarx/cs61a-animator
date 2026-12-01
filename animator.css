@@ -1,0 +1,261 @@
+/* All styling for the Animator app. Its code only attaches class names. */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; }
+
+/* ── Layout: two columns ─────────────────────────────────────────────────── */
+
+.app {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  background: #1b1848;
+  color: #f4f1ea;
+  font-family: "Segoe UI", "Trebuchet MS", system-ui, sans-serif;
+  font-size: 16px;
+}
+
+/* Left column: title, hide button, and the code editor. */
+.code-col {
+  width: 42%;
+  min-width: 320px;
+  max-width: 720px;
+  flex-shrink: 0;
+  display: flex;
+  background: #2fbe45;
+}
+
+/* ── Code panel (left column) ───────────────────────────────────────────── */
+
+.code-panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 22px 18px 16px;
+}
+.code-header {
+  display: flex;
+  align-items: center;
+  padding: 0 6px 12px;
+}
+.code-title {
+  color: #fff;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+.hide-code {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 6px 16px;
+  border: none;
+  border-radius: 14px;
+  padding: 8px 16px 10px;
+  cursor: pointer;
+  font-style: italic;
+  font-weight: 700;
+  text-align: left;
+  line-height: 1.25;
+}
+.hide-code.is-open {
+  background: #f3b4c4;
+  color: #fff;
+}
+.hide-code.is-shut {
+  background: #e7f08a;
+  color: #24300f;
+}
+.hide-code:hover { filter: brightness(1.05); }
+.hide-label { font-size: 18px; }
+.hide-hint {
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Wrapper holding the editor. Stays in the layout when the code is covered
+   so CodeMirror keeps its size and its text. */
+.code-editor-wrap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  margin: 0 6px;
+  background: #1a2412;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.code-editor {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  background: #1a2412;
+}
+.code-editor .cm-editor { width: 100%; height: 100%; }
+
+.code-panel.is-concealed .code-editor { visibility: hidden; }
+
+.magic-message {
+  display: none;
+}
+.code-panel.is-concealed .magic-message {
+  display: flex;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 22px;
+  color: #fff;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+}
+.code-panel.is-concealed .reference { display: none; }
+
+/* Collapsible reference of the built-ins available to draw functions. */
+.reference {
+  margin: 12px 6px 0;
+  border: 1px solid #1a2412;
+  border-radius: 4px;
+  background: #1a2412;
+  overflow: hidden;
+}
+.reference-summary {
+  padding: 6px 12px;
+  cursor: pointer;
+  color: #d7e2b8;
+  font-family: monospace;
+  font-size: 12px;
+  user-select: none;
+}
+.reference-summary:hover { color: #fff; }
+.reference-body {
+  padding: 4px 12px 10px;
+  border-top: 1px solid #31421c;
+}
+.reference-group { margin-top: 8px; }
+.reference-group-title {
+  color: #b7d48a;
+  font-family: monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+.reference-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 1px 0;
+}
+.reference-sig {
+  color: #f3b4c4;
+  font-family: monospace;
+  font-size: 12px;
+  white-space: pre;
+}
+.reference-desc { color: #c5d4a4; font-size: 11px; }
+
+/* ── Animation area (right column) ──────────────────────────────────────── */
+
+.canvas-area {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #1b1848;
+}
+
+.error-banner {
+  margin: 16px 16px 0;
+  padding: 12px 16px;
+  background: #f3b4c4;
+  color: #2a1020;
+  border-radius: 12px;
+}
+.error-title {
+  font-size: 16px;
+  font-weight: 800;
+}
+.error-message {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.canvas-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+}
+
+/* A centred square that fits the (possibly non-square) animation area. */
+.canvas {
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+}
+
+/* Shape and speed, along the bottom of the drawing pane. */
+.transport {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 18px 16px;
+  background: #141232;
+}
+.transport-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.transport-label {
+  width: 7.5rem;
+  flex-shrink: 0;
+  color: #f6edd8;
+  font-size: 15px;
+  font-weight: 800;
+}
+.slider {
+  flex: 1;
+  min-width: 0;
+  accent-color: #f3b4c4;
+  cursor: pointer;
+}
+
+.drawing-select {
+  flex: 1;
+  min-width: 0;
+  background: #1b1848;
+  color: #f6edd8;
+  border: 1px solid #f3b4c4;
+  border-radius: 8px;
+  padding: 6px 8px;
+  font: inherit;
+  font-weight: 700;
+}
+.new-drawing {
+  flex-shrink: 0;
+  background: #f3b4c4;
+  color: #2a1020;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.new-drawing:hover { filter: brightness(1.05); }
